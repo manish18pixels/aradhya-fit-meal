@@ -1,0 +1,17 @@
+<header class="site-header">
+  <a class="brand" href="#" aria-label="Aradhya FitMeals home">
+    <span class="brand-mark">A<span>+</span></span>
+    <span class="brand-name">Aradhya <b>Fitmeals</b></span>
+  </a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="#menu">Our menu</a>
+    <a href="#about">Our story</a>
+    <a href="#plans">Meal plans</a>
+  </nav>
+  <div class="header-actions">
+    <button class="account-button" (click)="accountClick.emit()">Sign in</button>
+    <button class="bag-button" (click)="cartClick.emit()" aria-label="Open shopping bag">
+      Bag <span class="bag-count">{{ cartCount() }}</span>
+    </button>
+  </div>
+</header>

@@ -1,0 +1,45 @@
+<div class="overlay" (click)="close.emit()">
+  <aside class="cart-panel" (click)="$event.stopPropagation()" aria-label="Your shopping bag">
+    <div class="panel-heading"><div><span class="eyebrow">GOOD CHOICES</span><h2>Your bag <span>({{ items().length }})</span></h2></div><button class="icon-close" (click)="close.emit()" aria-label="Close bag">×</button></div>
+    @if (items().length === 0) {
+      <div class="empty-cart"><span>♡</span><h3>Your bag's taking a breather.</h3><p>Add something fresh and feel-good to get started.</p><button class="button button-dark" (click)="close.emit()">Explore the menu <span>↗</span></button></div>
+    } @else {
+      <div class="cart-items">
+        @for (item of items(); track item.meal.id) {
+          <div class="cart-item">
+            <div class="cart-thumb" [style.background-image]="'url(https://images.unsplash.com/' + item.meal.image + '?auto=format&fit=crop&w=240&q=80)'"></div>
+            <div class="cart-item-details"><h3>{{ item.meal.name }}</h3><span>₹{{ item.meal.price }}</span>
+              <div class="quantity-control">
+                <button (click)="quantityChange.emit({ mealId: item.meal.id, change: -1 })" [attr.aria-label]="'Remove one ' + item.meal.name">−</button>
+                <span>{{ item.quantity }}</span>
+                <button (click)="quantityChange.emit({ mealId: item.meal.id, change: 1 })" [attr.aria-label]="'Add one ' + item.meal.name">+</button>
+              </div>
+            </div>
+            <strong>₹{{ item.meal.price * item.quantity }}</strong>
+          </div>
+        }
+      </div>
+      <div class="cart-summary">
+        <div><span>Subtotal</span><strong>₹{{ subtotal }}</strong></div>
+        <div><span>{{ includesSubscription ? 'Weekly delivery' : 'Delivery' }}</span><strong class="free-delivery">On us</strong></div>
+        <div class="cart-total"><span>Total</span><strong>₹{{ subtotal }}</strong></div>
+      </div>
+      @if (!checkoutStarted) {
+        <button class="button button-dark checkout-button" (click)="checkoutStarted = true">Continue to checkout <span>↗</span></button>
+        <p class="secure-note">Fresh food, secure checkout. Free delivery on every order.</p>
+      } @else {
+        <form class="checkout-form" (ngSubmit)="orderPlaced.emit(includesSubscription)">
+          <h3>Delivery details</h3>
+          <label for="delivery-address">Where should we bring the good stuff?</label>
+          <textarea id="delivery-address" name="deliveryAddress" [(ngModel)]="deliveryAddress" required rows="2" placeholder="Your delivery address"></textarea>
+          <label for="payment-method">Payment method</label>
+          <select id="payment-method" name="paymentMethod" [(ngModel)]="paymentMethod">
+            <option>UPI</option><option>Credit / debit card</option><option>Cash on delivery</option>
+          </select>
+          <button class="button button-dark checkout-button" type="submit">{{ includesSubscription ? 'Start weekly plan' : 'Place order' }} · ₹{{ subtotal }} <span>↗</span></button>
+          <p class="secure-note">Demo checkout — no payment or recurring charge will be made.</p>
+        </form>
+      }
+    }
+  </aside>
+</div>

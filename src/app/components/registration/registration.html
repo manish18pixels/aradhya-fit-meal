@@ -1,0 +1,13 @@
+<span class="eyebrow">A GOOD THING STARTS HERE</span>
+<h2>Let’s get to know you.</h2>
+<p>Create an account for a little more feel-good.</p>
+<form class="auth-form" (ngSubmit)="submit()">
+  <label for="registration-name">Your name</label>
+  <input id="registration-name" name="name" [(ngModel)]="name" required autocomplete="name" placeholder="What should we call you?">
+  <label for="registration-email">Email address</label>
+  <input id="registration-email" name="email" type="email" [(ngModel)]="email" required autocomplete="email" placeholder="you@example.com">
+  <label for="registration-password">Password</label>
+  <input id="registration-password" name="password" type="password" [(ngModel)]="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters">
+  <button class="button button-dark auth-submit" type="submit">Create your account <span>↗</span></button>
+</form>
+<div class="auth-switch">Already part of the table? <button (click)="loginClick.emit()">Sign in</button></div>

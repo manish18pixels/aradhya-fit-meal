@@ -1,0 +1,35 @@
+<section class="menu-section section-wrap" id="menu">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">THE GOOD STUFF</span>
+      <h2>Made fresh.<br><em>Gone happy.</em></h2>
+    </div>
+    <p>Big on flavour, full of the good stuff.<br>Find your new everyday favourite.</p>
+  </div>
+  <div class="menu-toolbar">
+    <div class="category-list" aria-label="Filter meals by category">
+      @for (category of categories; track category) {
+        <button class="category-chip" [class.active]="selectedCategory() === category" (click)="selectedCategory.set(category)">{{ category }}</button>
+      }
+    </div>
+    <span class="menu-fresh"><span>✳</span> Prepared fresh every morning</span>
+  </div>
+  <div class="meal-grid">
+    @for (meal of filteredMeals(); track meal.id) {
+      <article class="meal-card">
+        <div class="meal-photo" [style.background-image]="'url(https://images.unsplash.com/' + meal.image + '?auto=format&fit=crop&w=800&q=85)'">
+          @if (meal.tag) { <span class="meal-tag">{{ meal.tag }}</span> }
+          <span class="meal-category">{{ meal.category }}</span>
+        </div>
+        <div class="meal-info">
+          <div class="meal-title-row"><h3>{{ meal.name }}</h3><span class="meal-price">₹{{ meal.price }}</span></div>
+          <p>{{ meal.description }}</p>
+          <div class="meal-bottom">
+            <span class="meal-macros">{{ meal.calories }} kcal <i>·</i> {{ meal.protein }}g protein</span>
+            <button class="add-button" [attr.aria-label]="'Add ' + meal.name + ' to bag'" (click)="addMeal.emit(meal)">+</button>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>

@@ -1,0 +1,12 @@
+<div class="overlay auth-overlay" (click)="close.emit()">
+  <section class="auth-card" (click)="$event.stopPropagation()" aria-label="Account">
+    <button class="icon-close auth-close" (click)="close.emit()" aria-label="Close account form">×</button>
+    <span class="auth-mark">a<span>+</span></span>
+    @if (isRegistering) {
+      <app-registration (loginClick)="isRegistering = false" (registered)="handleRegistration($event)"></app-registration>
+    } @else {
+      <app-login (registerClick)="isRegistering = true" (authenticated)="handleLogin($event)"></app-login>
+    }
+    <small class="auth-demo">Demo account form — connect a secure auth service before launch.</small>
+  </section>
+</div>

@@ -1,0 +1,29 @@
+<section class="plans-section" id="plans">
+  <div class="section-wrap">
+    <div class="section-heading plans-heading">
+      <div><span class="eyebrow">A LITTLE ROUTINE GOES A LONG WAY</span><h2>Your week,<br><em>well fed.</em></h2></div>
+      <p>Make feeling good your new normal.<br>Pick a plan, we’ll handle the delicious part.</p>
+    </div>
+    <div class="plans-grid">
+      <article class="plan-card">
+        <span class="plan-kicker">A GOOD PLACE TO START</span><h3>Little by little</h3><p>Three feel-good meals for the days you need a hand.</p>
+        <div class="plan-price"><strong>₹899</strong><span>/ week</span></div>
+        <ul><li>3 chef-made meals</li><li>Free doorstep delivery</li><li>Skip or cancel anytime</li></ul>
+        <button class="button button-outline" (click)="selectPlan.emit('Little by little')">Choose this plan <span>↗</span></button>
+      </article>
+      <article class="plan-card plan-featured">
+        <span class="plan-badge">THE FEEL-GOOD FAVOURITE</span><span class="plan-kicker">A WEEK THAT TAKES CARE OF YOU</span><h3>All week, all good</h3><p>Lunch and dinner sorted, with room for a little treat.</p>
+        <div class="plan-price"><strong>₹1,699</strong><span>/ week</span></div>
+        <ul><li>6 chef-made meals</li><li>One free snack, on us</li><li>Free doorstep delivery</li></ul>
+        <button class="button button-dark" (click)="selectPlan.emit('All week, all good')">Choose this plan <span>↗</span></button>
+      </article>
+      <article class="plan-card">
+        <span class="plan-kicker">YOUR OWN KIND OF GOOD</span><h3>Made for your week</h3><p>Build your own routine with a meal for every day.</p>
+        <div class="plan-price"><strong>₹2,799</strong><span>/ week</span></div>
+        <ul><li>10 chef-made meals</li><li>One free snack, on us</li><li>Free doorstep delivery</li></ul>
+        <button class="button button-outline" (click)="selectPlan.emit('Made for your week')">Choose this plan <span>↗</span></button>
+      </article>
+    </div>
+    <p class="plan-footnote">No pressure, no long-term commitment. Pause or cancel whenever you like.</p>
+  </div>
+</section>
